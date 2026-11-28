@@ -162,7 +162,7 @@ main {
 }
 .hourly-spark {
   position: absolute;
-  top: 30px;
+  top: 26px;
   left: 0;
   pointer-events: none;
 }
