@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.5] - 2026-11-28
+
+### Fixed
+
+- The "Now" highlight in the hourly forecast card no longer clips at the top or left corners, has even vertical padding with or without a precipitation percentage, aligns the card header with the mode switcher, and lifts the temperature sparkline cleanly above the temperature labels.
+
 ## [0.1.4] - 2026-11-11
 
 ### Fixed
