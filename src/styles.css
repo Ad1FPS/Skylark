@@ -154,6 +154,7 @@ main {
 /* Hourly */
 .hourly-scroll {
   display: flex;
+  align-items: flex-start;
   gap: 4px;
   overflow-x: auto;
   position: relative;
@@ -161,7 +162,7 @@ main {
 }
 .hourly-spark {
   position: absolute;
-  top: 24px;
+  top: 30px;
   left: 0;
   pointer-events: none;
 }
@@ -176,10 +177,12 @@ main {
   font-size: 12px;
   position: relative;
   z-index: 1;
+  padding: 8px 4px;
 }
 .hour-col .hour-label {
   color: var(--text-2);
   font-size: 12px;
+  line-height: 1.2;
 }
 .hour-col.is-now .hour-label {
   color: var(--text);
@@ -188,11 +191,13 @@ main {
 .hour-temp {
   font-size: 14px;
   font-weight: 500;
+  line-height: 1.2;
 }
 .hour-rain {
   font-size: 11px;
   color: #7cc4ff;
-  min-height: 14px;
+  line-height: 1.2;
+  margin-top: -2px;
 }
 
 /* Daily */
@@ -323,13 +328,9 @@ main {
   text-transform: none;
   color: var(--text);
 }
-.hour-col.is-now::before {
-  content: "";
-  position: absolute;
-  inset: -6px -2px -4px;
-  border-radius: 14px;
+.hour-col.is-now {
+  border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.14);
-  z-index: -1;
 }
 
 /* hourly card mode switch */
@@ -338,6 +339,11 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hourly-head .card-title {
+  margin-bottom: 0;
 }
 
 .hourly-modes {
@@ -380,6 +386,8 @@ main {
 .hour-drop {
   display: flex;
   justify-content: center;
+  align-items: center;
+  height: 28px;
   color: #7cc4ff;
 }
 

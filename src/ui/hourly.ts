@@ -95,7 +95,7 @@ export function renderHourly(b: WeatherBundle, s: Settings): HTMLElement {
       const label = item.index === 0 ? "Now" : hourLabel(h.time, s);
       const rain = (h.precipitationProbability ?? 0) >= 20
         ? `<div class="hour-rain">${h.precipitationProbability}%</div>`
-        : `<div class="hour-rain"></div>`;
+        : "";
       if (mode === "conditions") {
         col.innerHTML = `
         <div class="hour-label">${label}</div>
@@ -109,7 +109,6 @@ export function renderHourly(b: WeatherBundle, s: Settings): HTMLElement {
         <div class="hour-label">${label}</div>
         <span class="hour-drop" style="opacity:${(0.35 + 0.65 * (p / 100)).toFixed(2)}">${icon("drop", 24)}</span>
         <div class="hour-temp hour-metric">${p}<small>%</small></div>
-        <div class="hour-rain"></div>
       `;
       } else {
         const at = b.detail.time.indexOf(h.time);
@@ -119,7 +118,6 @@ export function renderHourly(b: WeatherBundle, s: Settings): HTMLElement {
         <div class="hour-label">${label}</div>
         <svg class="hour-arrow" viewBox="0 0 12 12" width="22" height="22" aria-hidden="true" style="transform:rotate(${dir + 180}deg)"><path d="M6 1 L9 10 L6 7.5 L3 10 Z" fill="rgba(255,255,255,.85)"/></svg>
         <div class="hour-temp hour-metric">${w ? w.value : "&ndash;"}<small>${w ? w.unit : ""}</small></div>
-        <div class="hour-rain"></div>
       `;
       }
       temps.push(h.temperature);
@@ -129,7 +127,6 @@ export function renderHourly(b: WeatherBundle, s: Settings): HTMLElement {
         <div class="hour-label">${clock(item.time, s)}</div>
         ${icon(item.rising ? "sunrise" : "sunset", 28)}
         <div class="hour-temp hour-sun-name">${item.rising ? "Sunrise" : "Sunset"}</div>
-        <div class="hour-rain"></div>
       `;
       temps.push(null);
     }
